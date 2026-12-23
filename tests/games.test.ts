@@ -4,6 +4,9 @@ import { serverGames } from '@/games/_registry.server';
 import { Room } from '@/server/room';
 import { LEVELS } from '@/games/trasloco/levels';
 import { World } from '@/games/trasloco/sim';
+import { startsWith } from '@/games/nomi-cose/server';
+import { makeCard } from '@/games/tombola/card';
+import { SMORFIA } from '@/games/tombola/content';
 import { match } from '@/games/caccia-colore/color';
 import { normalize } from '@/lib/text';
 import { drive } from './trasloco-bot';
@@ -50,6 +53,15 @@ const bots: Record<string, (v: any, id: string) => any> = {
   'completa-frase': (v, id) => v.phase === 'write' ? !v.sent && { t: 'text', text: 'boh ' + id } : v.phase === 'vote' && v.mine === null && { t: 'vote', i: rnd(v.cards.length) },
   asta: (v, id) => v.phase === 'bid' && v.mine === null && { b: rnd(v.coins[id] + 1) },
   'versi-equivoci': (v, id) => v.actor === id ? { t: 'go' } : v.phase === 'act' && v.mine === null && { a: rnd(4) },
+  tombola: (v) => v.out.length > 0 && { t: 'm', n: v.card.flat().find((x: number) => x && v.out.includes(x) && !v.marks.includes(x)) },
+  riflessi: (v) => v.phase === 'live' && Math.random() < 0.05 && { t: 'tap', at: Date.now() },
+  sequenza: (v) => v.phase === 'play' && { i: v.i, c: rnd(4) },
+  sumo: () => (Math.random() < 0.2 ? { t: 'dash' } : { t: 'm', x: Math.random() * 2 - 1, y: Math.random() * 2 - 1 }),
+  'piu-probabile': (v) => v.phase === 'vote' && v.mine === null && { id: v.ids[rnd(v.ids.length)] },
+  'nomi-cose': (v) => v.phase === 'write'
+    ? (Math.random() < 0.15 ? { t: 'stop' } : { t: 'a', i: rnd(5), text: v.letter + ['ora', 'eno', 'ilo'][rnd(3)] })
+    : v.phase === 'check' && (Math.random() < 0.4 ? { t: 'ok' } : { t: 'doubt', id: v.rows[rnd(v.rows.length)].id, c: rnd(5) }),
+  selfie: (v, id) => v.phase === 'shoot' ? !v.sent && { t: 'shot', img: 'data:image/jpeg;base64,AAAA' } : v.phase === 'vote' && v.mine === null && { t: 'vote', id: v.ids.find((x: string) => x !== id) },
   trasloco: () => (Math.random() < 0.3 ? { t: 'j' } : { t: 'k', d: rnd(3) - 1 }),
   intesa: (v, id) => words(v, id, v.crew.includes(id)),
   mimo: (v, id) => words(v, id, v.star === id),
@@ -195,6 +207,52 @@ test('Intesa in 8: suggeriscono in tre e il terzetto cambia', async () => {
   }
   assert.equal(trios.size, 8);
   t.room.close();
+});
+
+test('tombola: cartelle regolari', () => {
+  for (let i = 0; i < 300; i++) {
+    const c = makeCard();
+    assert.ok(c.every((r) => r.filter(Boolean).length === 5));
+    assert.equal(new Set(c.flat().filter(Boolean)).size, 15);
+    for (let col = 0; col < 9; col++) {
+      const nums = c.map((r) => r[col]).filter(Boolean);
+      assert.ok(nums.length >= 1);
+      assert.ok(nums.every((n) => Math.min(8, Math.floor(n / 10)) === col));
+      assert.deepEqual(nums, [...nums].sort((a, b) => a - b));
+    }
+  }
+  assert.equal(SMORFIA.length, 91);
+});
+
+test('tombola: con giocatori attenti escono tutti i premi', async () => {
+  const t = table(4, false);
+  t.room.command({ c: 'start', game: 'tombola' }, null);
+  t.room.command({ c: 'go' }, null);
+  const drive = setInterval(() => t.ids.forEach((p) => {
+    const v = t.views.get(p);
+    if (v?.card) for (const n of v.card.flat()) if (n && v.out.includes(n) && !v.marks.includes(n)) t.room.input(p, { t: 'm', n });
+  }), 4);
+  assert.ok(await until(() => t.room.state().status === 'results', 15_000));
+  clearInterval(drive);
+  assert.ok(t.tvViews.at(-1).prizes.every((p: any) => p.winners.length > 0), JSON.stringify(t.tvViews.at(-1).prizes));
+  t.room.close();
+});
+
+test('nomi, cose, città: iniziale con e senza articolo', () => {
+  assert.ok(startsWith('La Spezia', 'L') && startsWith('La Spezia', 'S'));
+  assert.ok(startsWith('Èlia', 'E') && startsWith('l’orso', 'O'));
+  assert.ok(!startsWith('Roma', 'T') && !startsWith('T', 'T') && !startsWith('', 'A'));
+});
+
+test('sequenza e riflessi: il telefono non riceve suggerimenti', async () => {
+  for (const game of ['sequenza', 'riflessi']) {
+    const t = table(2, false);
+    t.room.command({ c: 'start', game }, null);
+    t.room.command({ c: 'go' }, null);
+    await until(() => t.views.size === 2 && t.tvViews.length > 3, 2000);
+    assert.ok([...t.views.values()].every((v) => !('seq' in v) && !('word' in v) && v.phase !== 'go'));
+    t.room.close();
+  }
 });
 
 test('comandi: solo il capotavola, giochi per adulti protetti, minimo giocatori', () => {

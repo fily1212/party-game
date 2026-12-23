@@ -1,6 +1,6 @@
 # Tavolata
 
-Party game da salotto: la TV (o il PC) mostra il gioco, i telefoni fanno da controller. Si entra inquadrando un QR code, senza installare nulla. Da 2 a 16 giocatori, singoli o a squadre, 21 mini-giochi.
+Party game da salotto: la TV (o il PC) mostra il gioco, i telefoni fanno da controller. Si entra inquadrando un QR code, senza installare nulla. Da 2 a 16 giocatori, singoli o a squadre, 28 mini-giochi.
 
 ## Avvio
 
@@ -29,7 +29,7 @@ docker compose --profile https up -d --build
 
 **Prova in rete locale.** Nel file `.env` metti `BIND=0.0.0.0` e lascia vuoto `PUBLIC_URL`, poi apri sulla TV `http://IP-DEL-PC:3000/tv` (non `localhost`: il QR riporta l'indirizzo con cui hai aperto la pagina).
 
-> Senza HTTPS i browser bloccano fotocamera in diretta, sensori e schermo sempre acceso. I giochi restano giocabili: *Caccia al colore* passa alla foto singola, gli altri ai tasti sullo schermo.
+> Senza HTTPS i browser bloccano fotocamera in diretta, sensori e schermo sempre acceso. I giochi restano giocabili: *Caccia al colore* e *Selfie a tema* passano alla foto singola, gli altri ai tasti sullo schermo.
 
 ## Come si gioca
 
@@ -57,9 +57,16 @@ docker compose --profile https up -d --build
 | Parole vietate, senza tempo ★ | 2 | |
 | Quanto ci vai vicino? | 2 | |
 | Quiz lampo | 2 | |
+| Nomi, cose, città ★ | 2 | |
+| Riflessi | 2 | |
+| Sequenza | 2 | |
+| Sumo ★ | 2 | levetta |
+| Tombola ★ | 2 | |
 | Tiro alla fune (squadre) ★ | 2 | |
 | Trasloco elastico, cooperativo ★ | 2 | |
+| Chi di voi? ★ | 3 | |
 | Completa la frase ★ | 3 | |
+| Selfie a tema ★ | 3 | fotocamera |
 | L'impostore ★ | 3 | |
 | Sulla fronte (squadre) ★ | 4 | movimento |
 | Mente sporca, 18+ | 2 | |
@@ -88,7 +95,7 @@ Serve Node 22.
 npm install
 npm run dev         # http://localhost:3000
 npm run typecheck
-npm test            # partite simulate su tutti i giochi, circa due minuti
+npm test            # partite simulate su tutti i giochi, circa tre minuti
 ```
 
 - `src/server/index.ts`: server HTTP unico, Next.js più Socket.IO
@@ -97,4 +104,4 @@ npm test            # partite simulate su tutti i giochi, circa due minuti
 - `src/games/`: un gioco per cartella (quelle che iniziano con `_` sono codice condiviso)
 - `src/app/tv`, `src/app/gioca`: schermo grande e telefono
 
-Le stanze stanno in memoria: un riavvio le chiude, e l'app va eseguita in un solo container. Non si salva nessun dato; le foto di *Caccia al colore* spariscono al colore successivo.
+Le stanze stanno in memoria: un riavvio le chiude, e l'app va eseguita in un solo container. Non si salva nessun dato; le foto di *Caccia al colore* e *Selfie a tema* spariscono al turno successivo.

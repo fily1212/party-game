@@ -1,8 +1,8 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
 import type { PhoneProps } from '@/lib/props';
 import { buzz } from '@/lib/sfx';
 import { Note } from '@/ui/bits';
+import { useCamera, withImage } from '../_shared/useCamera';
 
 /** Ritaglia il centro e ne calcola il colore medio nel mirino. */
 function sample(src: CanvasImageSource, w: number, h: number) {
@@ -18,27 +18,7 @@ function sample(src: CanvasImageSource, w: number, h: number) {
 }
 
 export default function Phone({ view: v, send }: PhoneProps) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [cam, setCam] = useState<'wait' | 'on' | 'off'>('wait');
-  useEffect(() => {
-    let stream: MediaStream | null = null;
-    let gone = false;
-    (async () => {
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 640 } } });
-        if (gone) return stream.getTracks().forEach((t) => t.stop());
-        video.current!.srcObject = stream;
-        await video.current!.play();
-        setCam('on');
-      } catch {
-        if (!gone) setCam('off');
-      }
-    })();
-    return () => {
-      gone = true;
-      stream?.getTracks().forEach((t) => t.stop());
-    };
-  }, []);
+  const { video, cam } = useCamera('environment');
 
   const snap = () => {
     const el = video.current!;
@@ -46,17 +26,7 @@ export default function Phone({ view: v, send }: PhoneProps) {
     buzz(30);
     send({ t: 'shot', ...sample(el, el.videoWidth, el.videoHeight) });
   };
-  const file = async (f?: File) => {
-    if (!f) return;
-    const im = new Image();
-    im.src = URL.createObjectURL(f);
-    try {
-      await im.decode();
-      send({ t: 'shot', ...sample(im, im.naturalWidth, im.naturalHeight) });
-    } finally {
-      URL.revokeObjectURL(im.src);
-    }
-  };
+  const file = (f?: File) => withImage(f, (im) => send({ t: 'shot', ...sample(im, im.naturalWidth, im.naturalHeight) }));
   const show = v.phase === 'show';
   return (
     <>

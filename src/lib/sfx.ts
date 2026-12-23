@@ -44,6 +44,8 @@ export const sfx = {
   cork: () => (tone(300, 0, 0.09, 'sine', 0.5, 1400), noise(0.7, 0.2)),
   win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.13, 0.3)),
 };
+/** Quattro note fisse, una per colore. */
+export const note = (i: number) => tone([330, 415, 494, 659][i] ?? 330, 0, 0.35, 'triangle', 0.25);
 export const buzz = (p: number | number[]) => {
   try {
     navigator.vibrate?.(p);

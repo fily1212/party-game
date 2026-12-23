@@ -105,7 +105,7 @@ ul, ol { list-style: none; }
 .opts > * { margin: 0.3rem; }
 .deck { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; gap: 0.8rem; }
 .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.4rem; text-align: center; min-height: 0; }
-.tile span { font-size: 2.5rem; line-height: 1.15; }
+.tile span { font-size: 2.2rem; line-height: 1.15; }
 .tile strong { font-family: var(--display); font-weight: 400; font-size: 0.88rem; line-height: 1.1; margin: 0.25rem 0; }
 .tile small { font-size: 0.8rem; }
 .tile:hover:not(:disabled), .tile:focus-visible { background: var(--coin); }
@@ -385,3 +385,64 @@ label.btn { cursor: pointer; }
 @keyframes jitter { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 @keyframes pop { from { transform: scale(0.6); } 60% { transform: scale(1.12); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* ---- tombola, riflessi, sequenza, nomi cose città, selfie ---- */
+.tombola { flex: 1; min-height: 0; display: flex; }
+.board { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); grid-auto-rows: 1fr; gap: 0.35rem; }
+.board span { display: flex; align-items: center; justify-content: center; border-radius: 0.35rem; background: var(--felt-dark); color: #7fb09c; font-size: 1.7rem; font-weight: 700; }
+.board .out { background: var(--card); color: var(--ink); }
+.board .last { background: var(--coin); color: var(--ink); }
+.tombola aside { width: 20rem; margin-left: 2rem; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+.ball { font-family: var(--display); font-size: 6.5rem; line-height: 1; width: 12rem; height: 12rem; margin: 0 auto; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; animation: pop 0.3s ease-out; }
+.tombola h2 { font-size: 1.9rem; min-height: 2.3em; display: flex; align-items: center; justify-content: center; }
+.tombola li { display: flex; align-items: center; justify-content: space-between; font-size: 1.35rem; font-weight: 700; padding: 0.35rem 0.8rem; min-height: 2.9rem; border-radius: 0.4rem; margin-top: 0.3rem; background: var(--felt-dark); }
+.tombola li.now { background: var(--coin); color: var(--ink); }
+.tombola li:not(.now):not(.done) { opacity: 0.6; }
+.cartella { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0.2rem; background: var(--red); padding: 0.4rem; border-radius: 0.5rem; }
+.cartella button, .cartella i { height: 3.6rem; border-radius: 0.25rem; }
+.cartella i { background: #b32c21; }
+.cartella button { background: var(--card); color: var(--ink); font-weight: 800; font-size: 1.1rem; }
+.cartella .on { background: var(--coin); }
+.cartella .miss { background: #8c1f17; color: #fff; }
+.traffic { border-radius: 0.8rem; background: var(--red); }
+.traffic.trap { background: #f47b20; }
+.traffic.done { background: none; }
+.traffic.go { background: #2f9e44; }
+.signal { font-family: var(--display); font-size: 9rem; line-height: 1; }
+.simon { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.quiz .simon { width: 24rem; height: 24rem; }
+.simon span, .simon button { display: flex; align-items: center; justify-content: center; border-radius: 0.8rem; font-size: 4.5rem; color: rgba(255, 255, 255, 0.55); }
+.simon button { height: 40vw; max-height: 32vh; color: #fff; }
+.simon button:active { filter: brightness(1.35); }
+.simon span { opacity: 0.35; }
+.simon .lit { opacity: 1; color: #fff; box-shadow: 0 0 0 0.6rem var(--card); }
+.seq { display: flex; flex-wrap: wrap; justify-content: center; }
+.seq span { width: 4.4rem; height: 4.4rem; margin: 0.25rem; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #fff; }
+.bars { width: 100%; max-width: 52rem; }
+.bars > div { display: flex; align-items: center; background: var(--felt-dark); border-radius: 0.6rem; padding: 0.4rem 1rem; margin-top: 0.5rem; font-size: 1.5rem; }
+.bars strong { margin: 0 1rem 0 0.7rem; }
+.bars b { margin-left: auto; font-family: var(--display); font-weight: 400; font-size: 1.9rem; }
+.bars .top { background: var(--coin); color: var(--ink); }
+.letter { font-family: var(--display); color: var(--coin); line-height: 1; text-align: center; font-size: 4rem; }
+.quiz .letter { font-size: 12rem; }
+.fields label { display: block; font-weight: 600; margin-bottom: 0.45rem; }
+.fields input { display: block; width: 100%; border: 0; border-radius: 0.4rem; padding: 0.55rem 0.7rem; background: var(--card); color: var(--ink); font-size: 1.15rem; font-weight: 600; user-select: text; -webkit-user-select: text; }
+.judge p { font-weight: 700; margin-bottom: 0.2rem; }
+.judge button { background: var(--card); color: var(--ink); border-radius: 0.4rem; padding: 0.45rem 0.7rem; margin: 0 0.35rem 0.35rem 0; font-weight: 600; }
+.judge .on { background: var(--red); color: #fff; text-decoration: line-through; }
+.quiz .sheet { width: 100%; border-collapse: collapse; font-size: 1.35rem; }
+.sheet th { text-align: left; padding: 0.3rem 0.7rem; font-weight: 700; color: var(--coin); }
+.sheet td { text-align: left; padding: 0.4rem 0.7rem; border-top: 0.08rem solid var(--felt-light); overflow-wrap: anywhere; }
+.sheet b { color: var(--coin); }
+.sheet .no { opacity: 0.45; text-decoration: line-through; }
+.sheet .doubt { background: rgba(216, 56, 43, 0.45); }
+.quiz .sheet.small { font-size: 0.95rem; }
+.sheet.small td { padding: 0.15rem 0.6rem; }
+.selfies { display: flex; flex-wrap: wrap; justify-content: center; }
+.selfies .shot { width: 17rem; }
+.selfies.mid .shot { width: 12rem; margin: 0.35rem; }
+.selfies.tiny .shot { width: 8.4rem; margin: 0.25rem; padding: 0.3rem; }
+.selfies .shot .chip { margin-top: 0.35rem; }
+.selfies.tiny .shot .chip { font-size: 0.7rem; }
+.selfies .best { background: var(--coin); }
+.finder .mirror { transform: scaleX(-1); }

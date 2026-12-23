@@ -24,7 +24,7 @@ export function Timer({ endsAt, totalMs, loud }: { endsAt: number | null; totalM
   }, [sec, loud, totalMs]);
   if (!endsAt) return null;
   return (
-    <div className={`timer ${sec <= 5 ? 'hot' : ''}`} role="timer">
+    <div className={`timer ${sec <= 5 && totalMs > 8000 ? 'hot' : ''}`} role="timer">
       <div className="timer-track">
         <i style={{ transform: `scaleX(${totalMs ? Math.min(1, left / totalMs) : 0})` }} />
       </div>
