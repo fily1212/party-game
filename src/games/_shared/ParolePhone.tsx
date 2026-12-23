@@ -31,7 +31,7 @@ export default function ParolePhone({ view: v, me, send, player }: PhoneProps<Pa
           <small>Parola {v.n} di {v.per}</small>
           <strong>{v.card.w}</strong>
           {v.card.no && <ul className="banned">{v.card.no.map((w) => <li key={w}>{w}</li>)}</ul>}
-          {!drives && <span>Controlla che non barino.</span>}
+          {!drives && <span>{guess ? 'Stavolta suggeriscono gli altri: zitto e goditela.' : 'Controlla che non barino.'}</span>}
         </div>
       ) : (
         <Note icon={guess ? '👂' : '🙋'} title={guess ? 'Ascolta e indovina' : 'Grida la risposta!'}>{guess ? 'Dilla ad alta voce appena ce l’hai.' : `Fa tutto ${star.name}.`}</Note>

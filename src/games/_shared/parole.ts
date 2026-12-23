@@ -22,6 +22,9 @@ export interface ParoleView {
 }
 
 const PER_TURN = 5;
+/** Oltre questo numero di compagni suggeriscono in tre, a rotazione: dieci indizi a testa sono un'eternità. */
+const FEW = 4;
+const TRIO = 3;
 
 /**
  * Generatore di parole a turni, senza cronometro.
@@ -45,7 +48,11 @@ export function paroleGame(ctx: Ctx, key: string, mode: ParoleView['mode'], all:
   const crew = () => {
     const others = ctx.online().filter((p) => p.id !== star());
     const mates = ctx.teams ? others.filter((p) => p.team === who(star()).team) : others;
-    return (mates.length ? mates : others).map((p) => p.id);
+    const ids = (mates.length ? mates : others).map((p) => p.id);
+    if (mode !== 'indovina' || ids.length <= FEW) return ids;
+    // Quelli che vengono dopo nell'ordine: a ogni turno cambia il terzetto.
+    const at = Math.max(0, i);
+    return [...order.slice(at + 1), ...order.slice(0, at)].filter((id) => ids.includes(id)).slice(0, TRIO);
   };
   const deal = () => {
     k++;

@@ -1,6 +1,6 @@
 # Tavolata
 
-Party game da salotto: la TV (o il PC) mostra il gioco, i telefoni fanno da controller. Si entra inquadrando un QR code, senza installare nulla. Da 2 a 16 giocatori, singoli o a squadre, 20 mini-giochi.
+Party game da salotto: la TV (o il PC) mostra il gioco, i telefoni fanno da controller. Si entra inquadrando un QR code, senza installare nulla. Da 2 a 16 giocatori, singoli o a squadre, 21 mini-giochi.
 
 ## Avvio
 
@@ -45,24 +45,29 @@ docker compose --profile https up -d --build
 |---|---|---|
 | Asta al buio | 2 | |
 | Bomba a orologeria | 2 | movimento |
-| Bugiardo | 2 | |
+| Bugiardo ★ | 2 | |
 | Caccia al colore | 2 | fotocamera |
-| Champagne! (squadre) | 2 | movimento |
-| Conquista il territorio | 2 | levetta |
+| Champagne! (squadre) ★ | 2 | movimento |
+| Conquista il territorio ★ | 2 | levetta |
 | Corsa pazza | 2 | levetta |
 | Disegna e indovina | 2 | |
-| Intesa, senza tempo | 2 | |
+| Intesa, senza tempo ★ | 2 | |
 | Mimo, senza tempo | 2 | |
 | Obbligo o verità, senza tempo | 2 | |
-| Parole vietate, senza tempo | 2 | |
+| Parole vietate, senza tempo ★ | 2 | |
 | Quanto ci vai vicino? | 2 | |
 | Quiz lampo | 2 | |
-| Tiro alla fune (squadre) | 2 | |
-| Completa la frase | 3 | |
-| L'impostore | 3 | |
-| Sulla fronte (squadre) | 4 | movimento |
+| Tiro alla fune (squadre) ★ | 2 | |
+| Trasloco elastico, cooperativo ★ | 2 | |
+| Completa la frase ★ | 3 | |
+| L'impostore ★ | 3 | |
+| Sulla fronte (squadre) ★ | 4 | movimento |
 | Mente sporca, 18+ | 2 | |
 | Versi equivoci, 18+ | 2 | |
+
+★ Dà il meglio in 6-8: quando siete in tanti la lobby lo segnala.
+
+I livelli di *Trasloco elastico* sono descritti in `src/games/trasloco/levels.ts`. Dopo una modifica, `npm test` li fa giocare a una squadra di bot e avvisa se non si possono finire.
 
 ## Aggiungere un gioco
 

@@ -194,7 +194,7 @@ function PhoneLobby({ room, me, boss, cmd, leave }: { room: RoomState; me: Playe
               <button key={m.id} className={m.adultOnly ? 'adult' : ''} disabled={n < m.minPlayers} onClick={() => cmd({ c: 'start', game: m.id })}>
                 <span>{m.icon}</span>
                 <strong>{m.name}<small>{m.tagline}</small></strong>
-                <em>{m.minPlayers}+</em>
+                <em>{m.crowd && n >= 6 ? `Ideale in ${n}` : `${m.minPlayers}+`}</em>
               </button>
             ))}
           </div>

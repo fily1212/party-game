@@ -8,5 +8,6 @@ const meta: GameMeta = {
   rules: ['Tocca il telefono esattamente quando il cerchio si chiude.', 'Chi va a tempo tira. Chi tocca a caso frena la squadra.', 'Il ritmo accelera.'],
   minPlayers: 2,
   teamsOnly: true,
+  crowd: true,
 };
 export default meta;

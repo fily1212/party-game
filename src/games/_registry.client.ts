@@ -22,6 +22,7 @@ import quizLampoMeta from './quiz-lampo/meta';
 import sullaFronteMeta from './sulla-fronte/meta';
 import territorioMeta from './territorio/meta';
 import tiroFuneMeta from './tiro-fune/meta';
+import traslocoMeta from './trasloco/meta';
 import versiEquivociMeta from './versi-equivoci/meta';
 
 export const clientGames: Record<string, { meta: GameMeta; Tv: ComponentType<TvProps>; Phone: ComponentType<PhoneProps> }> = {
@@ -119,6 +120,11 @@ export const clientGames: Record<string, { meta: GameMeta; Tv: ComponentType<TvP
     meta: tiroFuneMeta,
     Tv: dynamic<TvProps>(() => import('./tiro-fune/Tv'), { ssr: false }),
     Phone: dynamic<PhoneProps>(() => import('./tiro-fune/Phone'), { ssr: false }),
+  },
+  'trasloco': {
+    meta: traslocoMeta,
+    Tv: dynamic<TvProps>(() => import('./trasloco/Tv'), { ssr: false }),
+    Phone: dynamic<PhoneProps>(() => import('./trasloco/Phone'), { ssr: false }),
   },
   'versi-equivoci': {
     meta: versiEquivociMeta,

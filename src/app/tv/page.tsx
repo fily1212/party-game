@@ -156,7 +156,7 @@ function Lobby({ room, url, cmd }: { room: RoomState; url: string; cmd(c: Comman
             <button key={m.id} className={`card tile ${m.adultOnly ? 'adult' : ''}`} disabled={n < m.minPlayers} onClick={() => cmd({ c: 'start', game: m.id })}>
               <span>{m.icon}</span>
               <strong>{m.name}</strong>
-              <small>{m.teamsOnly ? 'A squadre, da ' : 'Da '}{m.minPlayers}</small>
+              {m.crowd && n >= 6 ? <small className="best">Ideale in {n}</small> : <small>{m.teamsOnly ? 'A squadre, da ' : 'Da '}{m.minPlayers}</small>}
             </button>
           ))}
         </div>

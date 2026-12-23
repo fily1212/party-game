@@ -5,8 +5,9 @@ const meta: GameMeta = {
   name: 'Intesa',
   icon: '🤝',
   tagline: 'Una parola a testa, senza fretta',
-  rules: ['Uno indovina: tutti gli altri vedono la parola sul telefono.', 'A turno dite una parola sola ciascuno, fino a comporre un indizio.', 'Niente cronometro: si va avanti finché vi divertite.'],
+  rules: ['Uno indovina: gli altri vedono la parola sul telefono.', 'Chi suggerisce dice una parola sola a testa. In tanti si suggerisce in tre, a rotazione.', 'Niente cronometro: si va avanti finché vi divertite.'],
   minPlayers: 2,
   untimed: true,
+  crowd: true,
 };
 export default meta;

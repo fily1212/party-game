@@ -10,5 +10,6 @@ const meta: GameMeta = {
   minPerTeam: 2,
   teamsOnly: true,
   needs: ['motion'],
+  crowd: true,
 };
 export default meta;

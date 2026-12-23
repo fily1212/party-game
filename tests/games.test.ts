@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { serverGames } from '@/games/_registry.server';
 import { Room } from '@/server/room';
+import { LEVELS } from '@/games/trasloco/levels';
+import { World } from '@/games/trasloco/sim';
 import { match } from '@/games/caccia-colore/color';
 import { normalize } from '@/lib/text';
+import { drive } from './trasloco-bot';
 
 const SPEED = 60;
 const rnd = (n: number) => Math.floor(Math.random() * n);
@@ -47,6 +50,7 @@ const bots: Record<string, (v: any, id: string) => any> = {
   'completa-frase': (v, id) => v.phase === 'write' ? !v.sent && { t: 'text', text: 'boh ' + id } : v.phase === 'vote' && v.mine === null && { t: 'vote', i: rnd(v.cards.length) },
   asta: (v, id) => v.phase === 'bid' && v.mine === null && { b: rnd(v.coins[id] + 1) },
   'versi-equivoci': (v, id) => v.actor === id ? { t: 'go' } : v.phase === 'act' && v.mine === null && { a: rnd(4) },
+  trasloco: () => (Math.random() < 0.3 ? { t: 'j' } : { t: 'k', d: rnd(3) - 1 }),
   intesa: (v, id) => words(v, id, v.crew.includes(id)),
   mimo: (v, id) => words(v, id, v.star === id),
   'parole-vietate': (v, id) => words(v, id, v.star === id),
@@ -153,6 +157,43 @@ test('Intesa: chi indovina e la TV non vedono la parola', async () => {
   assert.equal([...t.views.values()].filter((v) => v.card).length, 2);
   assert.ok(t.tvViews.every((v) => !v.card));
   assert.ok(!t.views.get(star).decks.some((d: any) => d.adult), 'mazzi per adulti senza modalità adulti');
+  t.room.close();
+});
+
+for (const [i, l] of LEVELS.entries()) {
+  test(`trasloco: "${l.name}" si finisce in 2, 6, 8 e 16`, () => {
+    for (const n of [2, 6, 8, 16]) {
+      const w = new World(i, Array.from({ length: n }, (_, k) => `p${k}`));
+      let t = 0;
+      for (; !w.done && t < 240; t += 1 / 60) {
+        drive(w);
+        w.step(1 / 60);
+        assert.ok(w.men.every((m) => Number.isFinite(m.x) && Number.isFinite(m.y) && m.y > 0));
+      }
+      assert.ok(w.done, `in ${n} il livello non si finisce`);
+    }
+  });
+}
+
+test('Intesa in 8: suggeriscono in tre e il terzetto cambia', async () => {
+  const t = table(8, false);
+  t.room.command({ c: 'start', game: 'intesa' }, null);
+  t.room.command({ c: 'go' }, null);
+  t.room.input(t.ids[0], { t: 'go' });
+  const trios = new Set<string>();
+  for (let turn = 0; turn < 8; turn++) {
+    t.room.input(t.ids[0], { t: 'go' });
+    for (let k = 0; k < 5; k++) {
+      await new Promise((r) => setTimeout(r, 5));
+      const v = t.tvViews.at(-1);
+      assert.equal(v.phase, 'play');
+      assert.equal(v.crew.length, 3);
+      assert.ok(!v.crew.includes(v.star));
+      trios.add(v.crew.join());
+      t.room.input(v.crew[0], { t: 'ok', k: t.views.get(v.crew[0]).k });
+    }
+  }
+  assert.equal(trios.size, 8);
   t.room.close();
 });
 

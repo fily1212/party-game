@@ -70,7 +70,7 @@ ul, ol { list-style: none; }
 .timer { display: flex; align-items: center; flex: 1; font-variant-numeric: tabular-nums; }
 .timer-track { flex: 1; height: 0.7em; border-radius: 1em; background: var(--felt-dark); overflow: hidden; }
 .timer-track i { display: block; height: 100%; background: var(--coin); transform-origin: left; transition: transform 0.1s linear; }
-.timer b { width: 2.2em; text-align: right; }
+.timer b { width: 2.7em; text-align: right; }
 .timer.hot .timer-track i { background: var(--red); }
 
 /* ---- ingresso ---- */
@@ -334,6 +334,22 @@ input[type='range'] { width: 100%; height: 2.5rem; accent-color: var(--coin); }
 .secret { background: var(--card); color: var(--ink); border-radius: 0.7rem; padding: 1.4rem 1rem; text-align: center; }
 .secret strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.8rem; line-height: 1.15; margin: 0.5rem 0; }
 .secret.fake { background: var(--red); color: #fff; }
+.tile .best { background: var(--coin); border-radius: 0.3rem; padding: 0 0.4rem; font-weight: 700; }
+.tile:hover .best { background: var(--card); }
+.gamepad { flex: 1; width: 100%; display: flex; flex-direction: column; }
+.gamepad button { border-radius: 0.8rem; touch-action: none; color: var(--ink); }
+.gamepad .jump { flex: 1; min-height: 34vh; border: 0.3rem solid var(--ink); font-size: 1.8rem; font-weight: 800; text-shadow: 0 0 0.4rem #fff, 0 0 0.2rem #fff; }
+.gamepad .jump span { display: block; font-size: 4rem; line-height: 1.2; }
+.gamepad .jump:active { transform: scale(0.98); }
+.gamepad > div { display: flex; margin-top: 0.7rem; }
+.gamepad > div button { flex: 1; background: var(--card); font-size: 3.2rem; padding: 1.6rem 0; }
+.gamepad > div button + button { margin-left: 0.7rem; }
+.gamepad > div .on { background: var(--coin); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .gamepad { flex-direction: row-reverse; }
+  .gamepad > div { flex: 1.2; margin: 0 0.7rem 0 0; }
+  .gamepad .jump { min-height: 0; }
+}
 .secret .long { font-size: 1.35rem; }
 .banned { display: flex; flex-wrap: wrap; justify-content: center; margin: 0.3rem 0; }
 .banned li { background: var(--red); color: #fff; border-radius: 0.35rem; padding: 0.2rem 0.6rem; margin: 0.15rem; font-weight: 700; }

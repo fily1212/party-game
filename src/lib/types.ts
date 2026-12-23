@@ -32,6 +32,8 @@ export interface GameMeta {
   adultOnly?: boolean;
   /** Senza cronometro: lo chiude il capotavola, quindi resta fuori dalla serata a sorpresa. */
   untimed?: boolean;
+  /** Dà il meglio in tanti: da 6 in su la lobby lo segnala. */
+  crowd?: boolean;
 }
 
 export type Status = 'lobby' | 'intro' | 'play' | 'results' | 'final';

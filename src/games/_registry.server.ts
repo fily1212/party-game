@@ -39,6 +39,8 @@ import territorioMeta from './territorio/meta';
 import territorio from './territorio/server';
 import tiroFuneMeta from './tiro-fune/meta';
 import tiroFune from './tiro-fune/server';
+import traslocoMeta from './trasloco/meta';
+import trasloco from './trasloco/server';
 import versiEquivociMeta from './versi-equivoci/meta';
 import versiEquivoci from './versi-equivoci/server';
 
@@ -62,5 +64,6 @@ export const serverGames: Record<string, { meta: GameMeta; create: GameFactory }
   'sulla-fronte': { meta: sullaFronteMeta, create: sullaFronte },
   'territorio': { meta: territorioMeta, create: territorio },
   'tiro-fune': { meta: tiroFuneMeta, create: tiroFune },
+  'trasloco': { meta: traslocoMeta, create: trasloco },
   'versi-equivoci': { meta: versiEquivociMeta, create: versiEquivoci },
 };
