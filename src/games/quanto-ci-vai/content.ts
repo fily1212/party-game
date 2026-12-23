@@ -1,0 +1,41 @@
+export interface Stima { q: string; a: number; u: string }
+
+export const STIME: Stima[] = [
+  { q: 'Quanto è alta la Mole Antonelliana?', a: 167, u: 'metri' },
+  { q: 'Quanto è alta la Torre Eiffel, antenne comprese?', a: 330, u: 'metri' },
+  { q: 'Quante ossa ha un adulto?', a: 206, u: 'ossa' },
+  { q: 'Quanti Stati fanno parte dell’ONU?', a: 193, u: 'Stati' },
+  { q: 'Quanto è lunga una maratona?', a: 42195, u: 'metri' },
+  { q: 'In che anno si tenne il primo Festival di Sanremo?', a: 1951, u: '' },
+  { q: 'In che anno uscì il primo vasetto di Nutella?', a: 1964, u: '' },
+  { q: 'Quanto è alto l’Everest?', a: 8849, u: 'metri' },
+  { q: 'Quanti tasti ha un pianoforte moderno?', a: 88, u: 'tasti' },
+  { q: 'Quanto dista in media la Luna dalla Terra?', a: 384400, u: 'chilometri' },
+  { q: 'Quanti minuti ci sono in una settimana?', a: 10080, u: 'minuti' },
+  { q: 'In che anno uscì il primo iPhone?', a: 2007, u: '' },
+  { q: 'In che anno affondò il Titanic?', a: 1912, u: '' },
+  { q: 'Quante ossa ci sono in una mano?', a: 27, u: 'ossa' },
+  { q: 'Quanto è lungo il Po?', a: 652, u: 'chilometri' },
+  { q: 'Quanto misura la Grande muraglia, contando tutti i tratti?', a: 21196, u: 'chilometri' },
+  { q: 'In che anno iniziarono i lavori della Sagrada Família?', a: 1882, u: '' },
+  { q: 'Quanti gradini si salgono fino all’86° piano dell’Empire State Building?', a: 1576, u: 'gradini' },
+  { q: 'In che anno fu brevettata la Vespa?', a: 1946, u: '' },
+  { q: 'In che anno debuttò la Nuova Fiat 500?', a: 1957, u: '' },
+  { q: 'Quante carte ci sono in tutto in due mazzi da ramino, jolly compresi?', a: 108, u: 'carte' },
+  { q: 'Quanti canti ha la Divina Commedia?', a: 100, u: 'canti' },
+  { q: 'A quale velocità viaggia la luce?', a: 299792, u: 'chilometri al secondo' },
+  { q: 'Quante tessere ci sono in una scatola di domino classico?', a: 28, u: 'tessere' },
+  { q: 'Quanti secondi ci sono in un giorno?', a: 86400, u: 'secondi' },
+  { q: 'In che anno l’uomo mise piede sulla Luna?', a: 1969, u: '' },
+  { q: 'Quanti numeri ci sono nel sacchetto della tombola?', a: 90, u: 'numeri' },
+  { q: 'Quanti sono gli elementi della tavola periodica?', a: 118, u: 'elementi' },
+];
+
+export const ADULTI: Stima[] = [
+  { q: 'Quanto dura in media un rapporto, secondo uno studio del 2005 su 500 coppie? (valore mediano, solo la penetrazione)', a: 324, u: 'secondi' },
+  { q: 'Quante volte si è sposata Elizabeth Taylor?', a: 8, u: 'matrimoni' },
+  { q: 'In che anno arrivò in commercio il Viagra negli Stati Uniti?', a: 1998, u: '' },
+  { q: 'In che anno fu presentato a Parigi il bikini?', a: 1946, u: '' },
+  { q: 'In che anno uscì il primo numero di Playboy?', a: 1953, u: '' },
+  { q: 'Quante mogli ebbe Enrico VIII?', a: 6, u: 'mogli' },
+];

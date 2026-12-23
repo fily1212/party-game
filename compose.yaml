@@ -1,0 +1,38 @@
+name: tavolata
+
+services:
+  app:
+    build: .
+    image: tavolata:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      MAX_ROOMS: ${MAX_ROOMS:-200}
+    ports:
+      - "${BIND:-127.0.0.1}:${PORT:-3000}:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+
+  # Solo per server senza un reverse proxy: docker compose --profile https up -d
+  caddy:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+
+volumes:
+  caddy_data:

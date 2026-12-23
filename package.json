@@ -1,0 +1,40 @@
+{
+  "name": "tavolata",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Party game da TV: i telefoni fanno da controller",
+  "scripts": {
+    "gen": "node scripts/gen-registry.mjs",
+    "new-game": "node scripts/new-game.mjs",
+    "dev": "npm run gen && tsx watch --include \"src/games/**/*\" src/server/index.ts --dev",
+    "build": "npm run gen && next build && npm run build:server",
+    "build:server": "esbuild src/server/index.ts --bundle --platform=node --target=node22 --packages=external --outfile=dist/server.js",
+    "start": "node dist/server.js",
+    "typecheck": "npm run gen && tsc --noEmit",
+    "test": "npm run gen && tsx --test tests/*.test.ts"
+  },
+  "browserslist": [
+    "chrome >= 87",
+    "safari >= 14",
+    "ios_saf >= 14",
+    "firefox >= 90"
+  ],
+  "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
+    "@fontsource/bowlby-one": "^5.3.1",
+    "next": "^16.5.3",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
