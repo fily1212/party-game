@@ -1,0 +1,17 @@
+# Per server con caddy-docker-proxy sulla rete Docker esterna "caddy".
+# Si attiva dal file .env: COMPOSE_FILE=compose.yaml:compose.caddy.yaml
+services:
+  app:
+    # Nessuna porta sull'host: ci arriva solo Caddy, dalla rete condivisa.
+    ports: !reset []
+    networks:
+      - default
+      - caddy
+    labels:
+      caddy: ${DOMAIN:?imposta DOMAIN nel file .env}
+      caddy.encode: gzip
+      caddy.reverse_proxy: "{{upstreams 3000}}"
+
+networks:
+  caddy:
+    external: true

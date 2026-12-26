@@ -21,6 +21,8 @@ gioco.example.it {
 
 Se anche Caddy gira in Docker, `127.0.0.1` non è raggiungibile dal suo container: collega i due container alla stessa rete e usa `reverse_proxy app:3000`.
 
+**Il server usa caddy-docker-proxy.** Se Caddy legge le label dei container sulla rete Docker esterna `caddy`, nel file `.env` imposta `DOMAIN`, `PUBLIC_URL` e `COMPOSE_FILE=compose.yaml:compose.caddy.yaml`, poi `docker compose up -d --build`. Non serve toccare il Caddyfile e l'app non pubblica porte sull'host.
+
 **Il server non ha un reverse proxy.** Imposta `DOMAIN` nel file `.env`, punta il DNS al server e usa il Caddy incluso, che ottiene da solo il certificato:
 
 ```bash
