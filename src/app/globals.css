@@ -446,3 +446,123 @@ label.btn { cursor: pointer; }
 .selfies.tiny .shot .chip { font-size: 0.7rem; }
 .selfies .best { background: var(--coin); }
 .finder .mirror { transform: scaleX(-1); }
+
+/* ---- schermo grande visto da un telefono o da un tablet ---- */
+.invite { display: none; }
+
+/* Telefono di traverso: stesso disegno della TV, ma leggibile e scorrevole. */
+@media (orientation: landscape) and (max-height: 520px) {
+  html.is-tv { font-size: 11px; }
+  .tv { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; padding: 0.9rem 1.2rem; }
+  .st-play.tv { height: 100vh; height: 100dvh; overflow-y: auto; }
+  .lobby aside { width: 15rem; }
+  .lobby .logo { font-size: 2.6rem; }
+  .deck { grid-template-columns: repeat(5, 1fr); grid-auto-rows: minmax(7.5rem, auto); }
+  .invite { display: flex; margin-top: 1rem; }
+  .invite .btn { flex: 1; padding: 0.7em 0.4em; }
+  .invite .btn + .btn { margin-left: 0.5rem; }
+  .bar { margin-bottom: 0.5rem; }
+  .arena canvas { max-width: calc((100vh - 9.5rem) * 1.7777); }
+  .paper canvas { max-height: calc(100vh - 5.5rem); }
+  .quiz > * + * { margin-top: 0.9rem; }
+  .intro-card { width: 13rem; height: 18rem; margin-right: 2.5rem; }
+  .intro-card span { font-size: 5rem; }
+  .quiz .letter { font-size: 8rem; }
+  .quiz .simon { width: 17rem; height: 17rem; }
+  .bomb > span:first-child, .parcel { font-size: 6rem; }
+  .splash.small { font-size: 1.3rem; }
+  .tug-field { height: 10rem; }
+  .beat { width: 6.5rem; height: 6.5rem; }
+}
+
+/* Telefono o tablet in verticale: tutto in colonna. */
+@media (orientation: portrait) {
+  html.is-tv { font-size: 14px; font-size: max(14px, min(2.3vw, 24px)); }
+  .tv { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; padding: 1rem; }
+
+  .lobby { flex-direction: column; }
+  .lobby aside { width: 100%; margin: 0 0 1rem; }
+  .lobby .logo { font-size: 3rem; }
+  .qr { display: flex; align-items: center; justify-content: space-around; padding: 0.9rem; }
+  .qr svg { width: 9.5rem; }
+  .qr strong { margin: 0; font-size: 3.3rem; }
+  .invite { display: flex; margin-top: 0.9rem; }
+  .invite .btn { flex: 1; }
+  .invite .btn + .btn { margin-left: 0.6rem; }
+  .seats { min-height: 0; }
+  .opts .btn { flex: 1 1 auto; }
+  .deck { flex: none; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(8.6rem, auto); gap: 0.6rem; }
+  .tile { padding: 0.6rem 0.3rem; }
+
+  .intro { flex-direction: column; justify-content: center; }
+  .intro-card { width: 12rem; height: 15rem; margin: 0 0 1.6rem; border-width: 0.4rem; outline-offset: -0.8rem; }
+  .intro-card span { font-size: 4.6rem; }
+  .intro-card strong { font-size: 1.35rem; }
+  .intro-text { text-align: center; }
+  .intro-text h1 { font-size: 2.1rem; }
+  .intro-text ul { font-size: 1.2rem; margin: 1rem 0; }
+  .intro-text .chips { justify-content: center; font-size: 1.05rem; }
+
+  .bar { flex-wrap: wrap; font-size: 1.1rem; margin-bottom: 0.8rem; }
+  .bar > * + * { margin-left: 0.9rem; }
+  .bar .bar-code { margin-left: 0.9rem; }
+  /* Il conto alla rovescia va su una riga sua, a tutta larghezza. */
+  .bar .timer { order: 9; flex: 0 0 100%; margin: 0.6rem 0 0; font-size: 1.2rem; }
+
+  .quiz h1 { font-size: 1.9rem; }
+  .quiz .chips { font-size: 1.05rem; }
+  .quiz .lead, .results .lead { font-size: 1.25rem; text-align: center; }
+  .quiz-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+  .quiz-opt { font-size: 1.25rem; min-height: 4rem; }
+  .quiz-opt > b { width: 3rem; }
+  .huge { font-size: 4rem; }
+  .answer { font-size: 1.2rem; min-width: 0; flex: 1 1 40%; }
+  .dense .answers { grid-template-columns: 1fr 1fr; }
+  .table { font-size: 1.15rem; }
+  .table.two { column-count: 1; font-size: 1.1rem; }
+  .table .chip { max-width: 55%; }
+  .table .gain, .table .tot { min-width: 3.4em; }
+  .results h1 { font-size: 2.1rem; text-align: center; }
+  .teambar.big { font-size: 1.5rem; }
+  .step { width: 7.6rem; }
+  .step strong { font-size: 1.15rem; max-width: 100%; overflow-wrap: anywhere; }
+  .step b { font-size: 2.6rem; }
+
+  .arena { justify-content: center; }
+  .arena canvas { max-width: 100%; border-width: 0.25rem; margin-bottom: 1rem; }
+  .arena .splash { top: 40%; }
+  .splash { font-size: 2rem; padding: 0.6rem 1.2rem; }
+  .splash.small { font-size: 1.15rem; padding: 0.6rem 1rem; white-space: normal; width: 85%; justify-content: center; text-align: center; }
+  .tug-field { height: 11rem; }
+  .puller { font-size: 0.65rem; }
+  .sketch { flex-direction: column; justify-content: flex-start; }
+  .paper { height: auto; }
+  .paper canvas { width: 100%; height: auto; max-height: none; }
+  .sketch aside { width: 100%; margin: 1rem 0 0; }
+  .sketch h2 { font-size: 1.6rem; margin-bottom: 0.7rem; }
+  .swatch { width: 100%; height: 11rem; }
+  .shot { width: 9.5rem; }
+  .bomb > span:first-child, .parcel { font-size: 6rem; }
+  .cellar h1 { font-size: 2.2rem; }
+  .bottle { margin: 0 0.8rem; font-size: 1.1rem; }
+  .bottle svg { flex: none; width: 9rem; height: 24rem; }
+
+  .tombola { flex-direction: column-reverse; justify-content: flex-end; }
+  .tombola aside { width: 100%; margin: 0 0 1rem; display: grid; grid-template-columns: 8rem 1fr; column-gap: 1rem; align-items: center; }
+  .ball { width: 8rem; height: 8rem; font-size: 4.2rem; }
+  .tombola h2 { font-size: 1.6rem; min-height: 0; }
+  .tombola ul { grid-column: 1 / -1; margin-top: 0.6rem; }
+  .tombola li { font-size: 1.1rem; min-height: 2.4rem; }
+  .board { flex: none; grid-auto-rows: 2.7rem; gap: 0.2rem; }
+  .board span { font-size: 1.1rem; }
+  .signal { font-size: 3.7rem; }
+  .quiz .simon { width: 19rem; height: 19rem; }
+  .seq span { width: 3.2rem; height: 3.2rem; font-size: 1.6rem; }
+  .bars > div { font-size: 1.15rem; flex-wrap: wrap; }
+  .quiz .letter { font-size: 8.5rem; }
+  /* La tabella scorre da sola di lato, senza allargare la pagina. */
+  .quiz .sheet, .quiz .sheet.small { display: block; overflow-x: auto; font-size: 1rem; }
+  .sheet th, .sheet td { padding: 0.35rem 0.5rem; }
+  .selfies .shot, .selfies.mid .shot { width: 12rem; margin: 0.3rem; }
+  .selfies.tiny .shot { width: 8rem; }
+}

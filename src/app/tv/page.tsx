@@ -115,6 +115,27 @@ export default function Tv() {
   );
 }
 
+/** Su uno schermo piccolo il QR è scomodo: si manda il link, o si gioca dallo stesso telefono. */
+function Invite({ url }: { url: string }) {
+  const [copied, setCopied] = useState(false);
+  const share = async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: 'Tavolata', text: 'Siediti al tavolo!', url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    } catch {}
+  };
+  return (
+    <div className="invite">
+      <button className="btn" onClick={share}>{copied ? 'Link copiato' : 'Manda il link'}</button>
+      <a className="btn ghost" href={url} target="_blank" rel="noreferrer">Gioca da qui</a>
+    </div>
+  );
+}
+
 function Lobby({ room, url, cmd }: { room: RoomState; url: string; cmd(c: Command): void }) {
   const n = room.players.filter((p) => p.connected).length;
   const games = Object.values(clientGames).map((g) => g.meta).filter((m) => room.settings.adult || !m.adultOnly)
@@ -128,6 +149,7 @@ function Lobby({ room, url, cmd }: { room: RoomState; url: string; cmd(c: Comman
           <strong>{room.code}</strong>
         </div>
         <p>Inquadra con la fotocamera, oppure vai su <b>{url.replace(/^https?:\/\//, '').replace(/\/gioca.*/, '')}</b> e scrivi il codice.</p>
+        <Invite url={url} />
       </aside>
       <div className="lobby-main">
         <div className={`seats ${room.players.length > 8 ? 'dense' : ''}`}>
